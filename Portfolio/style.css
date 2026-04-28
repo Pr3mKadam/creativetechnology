@@ -1,0 +1,1192 @@
+/* ═══════════════════════════════════════════════════════════════════
+   style.css — Prem Kadam Portfolio
+   Every rule is explained so you know exactly what it does and why.
+═══════════════════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   RESET
+   Browsers add their own default margin/padding to elements.
+   This removes all of that so we start from a clean slate.
+   box-sizing: border-box means padding and border are included
+   inside the element's width — makes layout math much easier.
+───────────────────────────────────────────────────────────────────*/
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   CSS CUSTOM PROPERTIES (Variables)
+   Defined on :root so they are available everywhere on the page.
+   Usage: var(--bg) anywhere in this file instead of repeating
+   the hex code. Change it once here and it updates everywhere.
+
+   --bg        darkest background (main page color)
+   --bg2       slightly lighter dark (used on hover, panels)
+   --bg3       even lighter dark (used in callout boxes)
+   --line      very subtle border color
+   --line2     slightly more visible border
+   --text      main body text color (warm grey)
+   --text2     slightly brighter text (for important labels)
+   --muted     dimmed text (hints, labels, numbers in the background)
+   --muted2    slightly less dim (secondary descriptions)
+   --accent    gold/amber — used for key highlights
+   --accent2   lighter gold — used for hover states
+   --accent3   palest gold — used for deepest hover
+   --white     near-white — used for headings and names
+   --green     green for the "available" dot
+───────────────────────────────────────────────────────────────────*/
+:root {
+  --bg:       #0e0d0c;
+  --bg2:      #141210;
+  --bg3:      #191714;
+  --line:     #201e1b;
+  --line2:    #2a2724;
+  --text:     #bfb9ae;
+  --text2:    #d4cdc1;
+  --muted:    #59534b;
+  --muted2:   #7a7268;
+  --accent:   #c49648;
+  --accent2:  #ddb876;
+  --accent3:  #f0d4a0;
+  --white:    #edeae3;
+  --green:    #5cb872;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   SMOOTH SCROLLING
+   When a nav link like <a href="#projects"> is clicked, instead of
+   jumping instantly to that section, the page scrolls smoothly.
+───────────────────────────────────────────────────────────────────*/
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   BODY — Global defaults
+   Everything on the page inherits these unless overridden.
+
+   font-family: DM Sans as main font, sans-serif as fallback
+   font-weight: 300 = light weight text (thinner than normal)
+   -webkit-font-smoothing: makes fonts look crisper on Mac/Chrome
+   overflow-x: hidden: prevents horizontal scrollbar caused by
+               the ticker animation going slightly beyond viewport
+───────────────────────────────────────────────────────────────────*/
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   LINKS
+   By default links are blue and underlined.
+   We reset them to inherit the parent's color and remove underlines.
+   Individual links style themselves as needed.
+───────────────────────────────────────────────────────────────────*/
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   TEXT SELECTION HIGHLIGHT
+   When a user selects/highlights text on the page,
+   instead of the default blue highlight, it shows a warm
+   semi-transparent gold background with near-white text.
+   rgba(196,150,72,0.18) = the accent color at 18% opacity.
+───────────────────────────────────────────────────────────────────*/
+::selection {
+  background: rgba(196, 150, 72, 0.18);
+  color: var(--white);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   NAV CONTAINER
+   position: sticky + top: 0 → the nav sticks to the top of the
+   screen as you scroll down. It doesn't scroll away with the page.
+
+   backdrop-filter: blur(12px) → blurs whatever is behind the nav.
+   Because the nav background is semi-transparent (0.93 opacity),
+   the blurred page content shows through slightly — like frosted glass.
+   -webkit- prefix is needed for Safari.
+
+   z-index: 60 → keeps the nav on top of all other content.
+───────────────────────────────────────────────────────────────────*/
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 48px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(14, 13, 12, 0.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 60;
+}
+
+.nav-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   NAV CENTER LINKS
+   position: absolute → taken out of normal flow so it doesn't
+   push other nav items aside.
+   left: 50% + transform: translateX(-50%) → a classic CSS trick
+   to perfectly center an absolutely positioned element:
+     1. Move the left edge to 50% of the parent
+     2. Then shift it left by half its own width
+   This works regardless of the element's width.
+───────────────────────────────────────────────────────────────────*/
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   NAV LINK HOVER + ACTIVE STATE
+   transition: color 0.15s → when color changes (on hover or when
+   JS adds class "active"), it fades over 0.15 seconds instead of
+   snapping instantly. The "active" class is added by JavaScript
+   based on which section is currently in the viewport.
+───────────────────────────────────────────────────────────────────*/
+.nav-center a {
+  font-size: 0.74rem;
+  color: var(--muted2);
+  padding: 4px 11px;
+  transition: color 0.15s;
+  letter-spacing: 0.01em;
+}
+
+.nav-center a:hover,
+.nav-center a.active {
+  color: var(--text2);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   AVAILABLE DOT
+   A tiny green circle with a glowing shadow around it.
+   box-shadow: 0 0 6px rgba(92,184,114,0.5) → a soft outer glow
+   matching the green color at 50% opacity. No blur spread needed —
+   the 6px blur creates the glow effect naturally.
+───────────────────────────────────────────────────────────────────*/
+.nav-avail {
+  font-size: 0.69rem;
+  color: var(--muted2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avail-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(92, 184, 114, 0.5);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   TICKER — The automatically scrolling text strip
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   HOW THE TICKER WORKS:
+   The HTML has TWO identical .ticker-inner blocks placed side by side
+   inside .ticker. The .ticker element is as wide as both combined
+   (width: max-content).
+
+   The @keyframes "ticker" animation moves .ticker from translateX(0)
+   to translateX(-50%). Since the element is twice the screen width,
+   moving it left by 50% of its own width means the second copy
+   slides exactly into where the first copy started — creating a
+   seamless infinite loop.
+
+   "linear" easing = constant speed (no acceleration/deceleration).
+   "infinite" = never stops.
+───────────────────────────────────────────────────────────────────*/
+.ticker-wrap {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden; /* hides the parts of the ticker outside the strip */
+  background: var(--bg2);
+}
+
+.ticker {
+  display: flex;          /* puts both .ticker-inner blocks side by side */
+  width: max-content;     /* as wide as all content inside it combined */
+  animation: ticker 28s linear infinite;
+}
+
+.ticker-inner {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  white-space: nowrap;    /* prevents text from wrapping to a new line */
+}
+
+.ticker-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0 28px;
+}
+
+.ticker-dot {
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;         /* dot doesn't shrink if space is tight */
+}
+
+/* The keyframe: starts at position 0, ends at -50% of its own width */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO GRID
+   display: grid with grid-template-columns: 1fr 280px
+   → The left column takes all available space (1fr = 1 fraction
+     of remaining space). The right column is a fixed 280px.
+   min-height: 82vh → the hero takes up at least 82% of the
+   screen height so it feels large and impactful on load.
+───────────────────────────────────────────────────────────────────*/
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  border-bottom: 1px solid var(--line);
+  min-height: 82vh;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO MAIN (left column)
+   flex-direction: column + justify-content: space-between
+   → the eyebrow+headline stays at top, the description+button
+     stays at the bottom, with all the empty space in between.
+   This is why the text feels "pinned" to the top and bottom of
+   the column instead of bunching in the middle.
+───────────────────────────────────────────────────────────────────*/
+.hero-main {
+  padding: 68px 48px 60px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO EYEBROW (small label above headline)
+   ::before pseudo-element adds a short gold line before the text
+   without needing an extra HTML element.
+   content: '' → required for pseudo-elements to show (even empty).
+   width/height + background → draws the line.
+───────────────────────────────────────────────────────────────────*/
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO HEADLINE (h1)
+   clamp(3.4rem, 5.8vw, 6.2rem) → responsive font size:
+     - Never smaller than 3.4rem
+     - Tries to be 5.8% of viewport width
+     - Never larger than 6.2rem
+   This automatically scales the headline for any screen size
+   without media queries.
+───────────────────────────────────────────────────────────────────*/
+.hero-main h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3.4rem, 5.8vw, 6.2rem);
+  line-height: 1.02;
+  color: var(--white);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Second line of headline: italic + golden color */
+.hero-main h1 .line-italic {
+  font-style: italic;
+  color: var(--accent2);
+  display: block;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   OUTLINE TEXT (third headline line "curiosity.")
+   color: transparent → the text fill is invisible.
+   -webkit-text-stroke: 1px var(--line2) → draws only the outline
+   of each letter using a very dark color (barely visible at rest).
+   On hover (below), the stroke color changes to --muted2 (lighter),
+   making the outline more visible.
+   transition: smooths the color change over 0.3s.
+───────────────────────────────────────────────────────────────────*/
+.hero-main h1 .line-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line2);
+  transition: -webkit-text-stroke-color 0.3s;
+}
+
+.hero-main h1:hover .line-outline {
+  -webkit-text-stroke-color: var(--muted2);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO BOTTOM ROW (description + button)
+   Sits at the bottom of hero-main due to justify-content:
+   space-between on the parent flex container.
+───────────────────────────────────────────────────────────────────*/
+.hero-bottom-row {
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.hero-sub {
+  font-size: 0.82rem;
+  color: var(--muted2);
+  line-height: 1.85;
+  max-width: 360px;
+}
+
+.hero-sub strong {
+  color: var(--text2);
+  font-weight: 400;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   CTA BUTTON ("See projects →")
+   Has a semi-transparent gold border at rest.
+   On hover: background gets a faint gold tint, border brightens,
+   text color becomes lighter gold.
+   transition on three properties at once — all animate simultaneously.
+───────────────────────────────────────────────────────────────────*/
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  color: var(--accent2);
+  border: 1px solid rgba(196, 150, 72, 0.28);
+  padding: 9px 18px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.hero-cta:hover {
+  background: rgba(196, 150, 72, 0.08);
+  border-color: rgba(196, 150, 72, 0.5);
+  color: var(--accent3);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO PANEL (right column)
+   justify-content: space-between → college info at top,
+   score rows at bottom, space fills the middle.
+───────────────────────────────────────────────────────────────────*/
+.hero-panel {
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero-meta {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.hero-meta span { display: block; }
+.hero-meta strong { color: var(--text2); font-weight: 400; }
+.hero-meta .gap { height: 6px; display: block; }
+
+/* ─────────────────────────────────────────────────────────────────
+   SCORE ROWS
+   Each row has a label on the left and a big number on the right.
+
+   The ::after pseudo-element creates a gold line that starts at
+   width: 0 (invisible). On hover, width becomes 100% (full width).
+   Because it has position: absolute at the bottom of the row,
+   it appears as an underline that slides in from left to right.
+
+   overflow: hidden on the parent clips the line so it doesn't
+   bleed outside the row's boundaries while animating.
+───────────────────────────────────────────────────────────────────*/
+.hero-scores {
+  display: flex;
+  flex-direction: column;
+}
+
+.score-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  position: relative;  /* needed so ::after can be positioned inside it */
+  overflow: hidden;
+}
+
+.score-row:first-child { border-top: 1px solid var(--line); }
+
+.score-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;            /* starts invisible */
+  background: var(--accent);
+  transition: width 0.4s ease; /* animates to full width on hover */
+}
+
+.score-row:hover::after { width: 100%; }
+
+.score-label {
+  font-size: 0.66rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.score-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.6rem;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  transition: color 0.18s;
+}
+
+.score-row:hover .score-val { color: var(--accent2); }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SECTION HEADER BAR
+═══════════════════════════════════════════════════════════════ */
+
+.sec-head {
+  padding: 22px 48px 20px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sec-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sec-head h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 0.92rem;
+  color: var(--white);
+  font-weight: 400;
+}
+
+/* Small badge/pill next to section title */
+.sec-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line2);
+  padding: 2px 7px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   PROJECT ROW LAYOUT
+   4-column grid:
+   - 44px : project number (01, 02, 03)
+   - 190px: project title + type
+   - 1fr  : description + tags (takes remaining space)
+   - 100px: year + arrow (right-aligned info)
+
+   position: relative is required so the ::before pseudo-element
+   (the left accent bar) can be positioned inside this row.
+───────────────────────────────────────────────────────────────────*/
+.project {
+  display: grid;
+  grid-template-columns: 44px 190px 1fr 100px;
+  align-items: start;
+  gap: 24px;
+  padding: 24px 48px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s;
+  cursor: default;
+}
+
+.project:last-child { border-bottom: none; }
+
+/* ─────────────────────────────────────────────────────────────────
+   PROJECT LEFT ACCENT BAR
+   A 2px wide bar on the very left edge of each project row.
+   At rest: height is 0 (invisible).
+   On hover: height becomes 100% — it slides down from top to bottom
+   over 0.35 seconds, creating the "bar grows in" effect.
+   The gradient goes from gold at the top to transparent at the bottom.
+───────────────────────────────────────────────────────────────────*/
+.project::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  transition: height 0.35s ease;
+}
+
+.project:hover { background: var(--bg2); }
+.project:hover::before { height: 100%; }
+
+/* Project title turns gold on hover */
+.project:hover .proj-title { color: var(--accent2); }
+
+/* Description text brightens on hover */
+.project:hover .proj-desc  { color: var(--text2); }
+
+/* Arrow fades in and slides into position on hover */
+.project:hover .proj-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.proj-n {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  padding-top: 3px;
+}
+
+.proj-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.22rem;
+  color: var(--white);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+  transition: color 0.2s; /* smooth color change on hover */
+}
+
+.proj-type {
+  font-size: 0.66rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.proj-desc {
+  font-size: 0.78rem;
+  color: var(--muted2);
+  line-height: 1.8;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+}
+
+/* Tags row — flex wraps if there are too many */
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.57rem;
+  color: var(--muted);
+  border: 1px solid var(--line2);
+  padding: 2px 7px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* Tags shift to a soft gold tint on project hover */
+.project:hover .tag {
+  color: rgba(221, 184, 118, 0.55);
+  border-color: rgba(196, 150, 72, 0.2);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   PROJ-RIGHT (year + arrow column)
+   The arrow (↗) starts invisible (opacity: 0) and shifted
+   diagonally (transform: translate(-4px, 4px)).
+   On project hover, it moves to its natural position and fades in.
+   This gives the impression of the arrow "flying in" from
+   bottom-left to its resting place.
+───────────────────────────────────────────────────────────────────*/
+.proj-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  padding-top: 2px;
+  gap: 12px;
+}
+
+.proj-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.proj-arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  opacity: 0;                           /* invisible by default */
+  transform: translate(-4px, 4px);      /* shifted diagonally */
+  transition: opacity 0.2s, transform 0.25s ease;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SKILLS + CERTIFICATIONS (two-column layout)
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   TWO COLUMN GRID
+   1fr 1fr → two equal columns side by side.
+───────────────────────────────────────────────────────────────────*/
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.col-block { padding: 44px 48px; }
+.col-block + .col-block { border-left: 1px solid var(--line); }
+
+.col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.col-head h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 0.92rem;
+  color: var(--white);
+  font-weight: 400;
+}
+
+.col-head span {
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SKILL GROUPS
+   Each group has a small uppercase label (e.g. "Languages")
+   above a row of skill pills.
+───────────────────────────────────────────────────────────────────*/
+.skill-group { margin-bottom: 20px; }
+
+.skill-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SKILL PILLS (hover effect)
+   Each pill has a dark background and subtle border at rest.
+   On hover: text turns gold, border becomes a faint gold,
+   background gets a tiny gold tint.
+   All three properties transition simultaneously over 0.18s.
+───────────────────────────────────────────────────────────────────*/
+.skill-pill {
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  padding: 5px 12px;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+  cursor: default;
+  user-select: none; /* prevents text from being selected on click */
+}
+
+.skill-pill:hover {
+  color: var(--accent2);
+  border-color: rgba(196, 150, 72, 0.35);
+  background: rgba(196, 150, 72, 0.05);
+}
+
+.skill-note {
+  font-size: 0.71rem;
+  color: var(--muted);
+  line-height: 1.7;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   CERT ROWS (hover: indent + background sweep)
+   On hover, padding-left increases from 0 to 8px — the text
+   slides slightly right, as if "stepping forward".
+
+   The ::before pseudo-element creates a full-height background
+   block that starts at width: 0 (invisible) and expands to
+   cover the whole row on hover. It's positioned with a
+   negative left value so it starts from behind the parent's
+   left padding edge and covers the full visual width.
+───────────────────────────────────────────────────────────────────*/
+.cert-list { display: flex; flex-direction: column; }
+
+.cert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  position: relative;
+  transition: padding-left 0.2s;
+}
+
+.cert-row:first-child { border-top: 1px solid var(--line); }
+
+.cert-row::before {
+  content: '';
+  position: absolute;
+  left: -48px;    /* starts behind the column's padding */
+  top: 0;
+  width: 0;
+  height: 100%;
+  background: var(--bg3);
+  transition: width 0.25s ease;
+  z-index: 0;
+}
+
+.cert-row:hover { padding-left: 8px; }
+.cert-row:hover::before { width: calc(100% + 96px); } /* 48px on each side */
+.cert-row:hover .cert-name { color: var(--white); }
+
+.cert-name {
+  font-size: 0.79rem;
+  color: var(--text2);
+  transition: color 0.18s;
+  position: relative;
+  z-index: 1; /* stays above the ::before background sweep */
+}
+
+.cert-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-by {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: 0.06em;
+}
+
+.cert-check {
+  font-size: 0.62rem;
+  color: var(--green);
+  opacity: 0.7;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   ABOUT GRID
+   220px left sidebar + 1fr right content area.
+───────────────────────────────────────────────────────────────────*/
+#about {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-left {
+  padding: 44px 36px 44px 48px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-label h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 0.92rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.about-label p {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ABOUT LINKS (GitHub, Email)
+   The ↗ icon and link text sit in a row.
+   On hover the whole thing (icon + text) turns gold together.
+───────────────────────────────────────────────────────────────────*/
+.about-links {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.73rem;
+  color: var(--muted2);
+  transition: color 0.18s;
+  padding: 2px 0;
+}
+
+.about-link:hover { color: var(--accent2); }
+
+.about-link-icon {
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.about-right {
+  padding: 44px 52px;
+}
+
+.about-right p {
+  font-size: 0.84rem;
+  color: var(--muted2);
+  line-height: 1.9;
+  max-width: 560px;
+  margin-bottom: 18px;
+}
+
+.about-right p:last-child { margin-bottom: 0; }
+.about-right strong { color: var(--text2); font-weight: 400; }
+.about-right em { font-style: italic; color: var(--accent2); }
+
+/* ─────────────────────────────────────────────────────────────────
+   LEARNING BAR (callout block)
+   border-left: 2px solid var(--accent) → a thick gold left border
+   that visually marks this as a special callout/highlight box.
+   The dark background + slightly brighter border make it stand out
+   from the surrounding content without being loud.
+───────────────────────────────────────────────────────────────────*/
+.learning-bar {
+  margin-top: 26px;
+  padding: 16px 20px;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-left: 2px solid var(--accent); /* the gold accent bar */
+}
+
+.learning-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.learning-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.learning-item {
+  font-size: 0.73rem;
+  color: var(--text2);
+  background: var(--bg3);
+  border: 1px solid var(--line2);
+  padding: 3px 10px;
+  transition: color 0.18s;
+}
+
+.learning-item:hover { color: var(--accent2); }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════════ */
+
+footer {
+  padding: 22px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.footer-l { font-size: 0.68rem; color: var(--muted); }
+
+.footer-links { display: flex; gap: 4px; }
+
+.footer-links a {
+  font-size: 0.68rem;
+  color: var(--muted);
+  padding: 4px 10px;
+  transition: color 0.15s;
+}
+
+.footer-links a:hover { color: var(--text2); }
+
+.footer-r {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   SCROLL FADE-IN ANIMATION
+═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────
+   HOW SCROLL REVEAL WORKS:
+   Every element with class="fade" starts in this hidden state:
+     opacity: 0       → invisible
+     transform: translateY(10px) → shifted 10px downward
+
+   JavaScript watches these elements using IntersectionObserver.
+   When one enters the viewport, JS adds the class "on" to it.
+   The CSS below then transitions it to its final visible state:
+     opacity: 1       → fully visible
+     transform: none  → back to its natural position
+
+   The transition takes 0.5s so it smoothly fades in and
+   slides up — giving the page a "revealing" feel as you scroll.
+───────────────────────────────────────────────────────────────────*/
+.fade {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   HERO LOAD ANIMATION
+   Hero elements animate on page load (not on scroll, since
+   they're already visible). Each child of hero-main and
+   hero-panel starts invisible and fades up using @keyframes.
+   animation-delay staggers them so they appear one after another.
+───────────────────────────────────────────────────────────────────*/
+.hero-main > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: heroin 0.6s ease forwards;
+}
+
+.hero-main > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-main > *:nth-child(2) { animation-delay: 0.2s; }
+
+.hero-panel > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: heroin 0.6s ease forwards;
+}
+
+.hero-panel > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-panel > *:nth-child(2) { animation-delay: 0.25s; }
+
+/* The keyframe: ends at fully visible, natural position */
+@keyframes heroin {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE / TABLET
+   @media (max-width: 940px) means: apply these rules ONLY when
+   the screen is 940px wide or narrower (tablets and phones).
+   Rules here override the desktop rules above.
+═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 940px) {
+
+  /* Reduce nav padding on mobile */
+  nav { padding: 15px 20px; }
+
+  /* Hide the centered nav links (no room on small screens) */
+  .nav-center { display: none; }
+
+  /* Hero becomes single column (stacked) */
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+
+  .hero-main {
+    padding: 52px 20px 44px;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* On mobile, hero-panel sits below hero-main in a row layout */
+  .hero-panel {
+    padding: 28px 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .hero-meta { flex: 1; min-width: 180px; }
+  .hero-scores { flex: 1; min-width: 180px; }
+  .hero-bottom-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+
+  .sec-head { padding: 20px 20px 18px; }
+
+  /* Projects collapse to 2-column grid on mobile (number + info) */
+  .project {
+    grid-template-columns: 36px 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px 14px;
+    padding: 20px 20px 20px 18px;
+  }
+
+  /* Description moves to second row, spanning the content column */
+  .proj-body {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 8px;
+  }
+
+  /* Hide year/arrow column on mobile (not enough space) */
+  .proj-right { display: none; }
+  .proj-tags { margin-top: 8px; }
+
+  /* Skills + certs stack vertically */
+  .two-col { grid-template-columns: 1fr; }
+  .col-block + .col-block {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .col-block { padding: 36px 20px; }
+
+  /* About section stacks vertically */
+  #about { grid-template-columns: 1fr; }
+  .about-left {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 36px 20px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .about-links { margin-top: 0; }
+  .about-right { padding: 36px 20px; }
+  .about-right p { max-width: 100%; }
+
+  /* Footer stacks vertically and centers */
+  footer {
+    padding: 20px 20px;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+
+/* Extra small screens — just shrink the headline a bit more */
+@media (max-width: 480px) {
+  .hero-main h1 { font-size: 3rem; }
+}

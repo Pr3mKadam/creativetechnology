@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prem Kadam — Portfolio</title>
+  <meta name="description" content="Prem Kadam — B.Tech IT student at MIT-AOE, Pune. Building AI agents, web tools, and finance apps."/>
+
+  <!-- Google Fonts: 3 font families loaded from the web -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+
+  <!-- Our external CSS file -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAV
+       Sticky bar at the top that stays visible while scrolling.
+       JS adds/removes class "active" on links based on which section is in view.
+  ════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-name">Prem Kadam</div>
+
+    <!-- Links are centered via position:absolute + translateX(-50%) in CSS -->
+    <div class="nav-center">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </div>
+
+    <div class="nav-right">
+      <!-- Green pulsing dot + text -->
+      <div class="nav-avail">
+        <div class="avail-dot"></div>
+        Open to opportunities
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════
+       TICKER (scrolling info strip)
+       Two identical .ticker-inner blocks side by side.
+       CSS animation moves them left by 50%, then loops — 
+       so when the first copy scrolls out, the second is already in place.
+  ════════════════════════════════════════ -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+
+      <!-- First copy -->
+      <div class="ticker-inner">
+        <span class="ticker-item">B.Tech IT</span><span class="ticker-dot"></span>
+        <span class="ticker-item">MIT Academy of Engineering</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Pune, Maharashtra</span><span class="ticker-dot"></span>
+        <span class="ticker-item">CGPA 7.95</span><span class="ticker-dot"></span>
+        <span class="ticker-item">MHT-CET 95.6 percentile</span><span class="ticker-dot"></span>
+        <span class="ticker-item">3 Projects Shipped</span><span class="ticker-dot"></span>
+        <span class="ticker-item">AI &amp; Agents</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Batch of 2028</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Open to Internships</span><span class="ticker-dot"></span>
+      </div>
+
+      <!-- Second copy (aria-hidden so screen readers skip the duplicate) -->
+      <div class="ticker-inner" aria-hidden="true">
+        <span class="ticker-item">B.Tech IT</span><span class="ticker-dot"></span>
+        <span class="ticker-item">MIT Academy of Engineering</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Pune, Maharashtra</span><span class="ticker-dot"></span>
+        <span class="ticker-item">CGPA 7.95</span><span class="ticker-dot"></span>
+        <span class="ticker-item">MHT-CET 95.6 percentile</span><span class="ticker-dot"></span>
+        <span class="ticker-item">3 Projects Shipped</span><span class="ticker-dot"></span>
+        <span class="ticker-item">AI &amp; Agents</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Batch of 2028</span><span class="ticker-dot"></span>
+        <span class="ticker-item">Open to Internships</span><span class="ticker-dot"></span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       HERO
+       Split into two columns via CSS Grid:
+       - Left (.hero-main): big headline + description
+       - Right (.hero-panel): college info + score rows
+  ════════════════════════════════════════ -->
+  <section class="hero">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-main">
+      <div class="hero-top">
+        <!-- Small label above the headline -->
+        <p class="hero-eyebrow">First-year student &nbsp;·&nbsp; building in public</p>
+
+        <!-- Main heading. Three lines:
+             1. Normal white text
+             2. Italic + golden color (.line-italic)
+             3. Hollow outline text (.line-outline) — fills slightly on hover via CSS -->
+        <h1>
+          Building real things<br>
+          <span class="line-italic">with code,</span>
+          <span class="line-outline">curiosity.</span>
+        </h1>
+      </div>
+
+      <!-- Bottom row: description text + CTA button -->
+      <div class="hero-bottom-row">
+        <p class="hero-sub">
+          I'm a <strong>B.Tech IT student</strong> at MIT-AOE, Pune.
+          Three shipped projects, several certifications, and a genuine
+          interest in AI agents and where they're going.
+        </p>
+        <a href="#projects" class="hero-cta">See projects &rarr;</a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="hero-panel">
+      <!-- College info text block -->
+      <div class="hero-meta">
+        <span><strong>MIT Academy of Engineering</strong></span>
+        <span>B.Tech — Information Technology</span>
+        <span>Pune, Maharashtra</span>
+        <span class="gap"></span><!-- Spacer span -->
+        <span>Batch of 2028</span>
+      </div>
+
+      <!-- Score rows: each has a label on left, big number on right.
+           A gold underline slides in from the left on hover via CSS ::after pseudo-element. -->
+      <div class="hero-scores">
+        <div class="score-row">
+          <span class="score-label">CGPA Sem 1</span>
+          <span class="score-val">7.95</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">MHT-CET</span>
+          <span class="score-val">95.6</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">JEE</span>
+          <span class="score-val">80</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       PROJECTS
+       Each .project row uses CSS Grid (4 columns).
+       class="fade" means it starts invisible and slides up when scrolled into view (JS handles this).
+       On hover: background darkens, title turns gold, arrow icon appears (CSS transitions).
+  ════════════════════════════════════════ -->
+  <section id="projects">
+
+    <!-- Section heading bar -->
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <h2>Projects</h2>
+        <span class="sec-badge">3 shipped</span>
+      </div>
+      <span class="sec-badge" style="border-color:transparent; color:var(--muted);">vibe coded</span>
+    </div>
+
+    <!-- Project 1 -->
+    <div class="project fade">
+      <div class="proj-n">01</div><!-- Number -->
+      <div class="proj-info">
+        <div class="proj-title">AutoBiz</div>
+        <div class="proj-type">Agent Marketplace</div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">A marketplace for autonomous AI agents — list, discover, and deploy them for real business workflows. Built because finding the right agent shouldn't mean digging through docs.</p>
+        <div class="proj-tags">
+          <span class="tag">AI Agents</span>
+          <span class="tag">LLM</span>
+          <span class="tag">Marketplace</span>
+          <span class="tag">Web</span>
+        </div>
+      </div>
+      <div class="proj-right">
+        <span class="proj-year">2025</span>
+        <!-- Arrow is hidden by default (opacity:0), fades in on hover via CSS -->
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project fade">
+      <div class="proj-n">02</div>
+      <div class="proj-info">
+        <div class="proj-title">Temple Assistance</div>
+        <div class="proj-type">Visitor Tool</div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">A digital assistant for devotees at large religious sites — schedules, directions, and live info. Accessibility-first: simple enough for every kind of visitor.</p>
+        <div class="proj-tags">
+          <span class="tag">Chatbot</span>
+          <span class="tag">Accessibility</span>
+          <span class="tag">UX</span>
+          <span class="tag">Web</span>
+        </div>
+      </div>
+      <div class="proj-right">
+        <span class="proj-year">2025</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project fade">
+      <div class="proj-n">03</div>
+      <div class="proj-info">
+        <div class="proj-title">SpendWise</div>
+        <div class="proj-type">Expense Tracker</div>
+      </div>
+      <div class="proj-body">
+        <p class="proj-desc">Personal expense tracker built for students. Log spending, understand where money goes, set limits. No account, no subscription — just works.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Finance</span>
+          <span class="tag">Students</span>
+        </div>
+      </div>
+      <div class="proj-right">
+        <span class="proj-year">2025</span>
+        <span class="proj-arrow">↗</span>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       SKILLS + CERTIFICATIONS
+       Two equal columns via CSS Grid (.two-col).
+       Skills are grouped by category with a small label above each group.
+       Cert rows have a subtle background sweep + indent on hover.
+  ════════════════════════════════════════ -->
+  <div class="two-col" id="skills">
+
+    <!-- LEFT: Skills -->
+    <div class="col-block fade">
+      <div class="col-head">
+        <h2>Skills</h2>
+        <span>what I work with</span>
+      </div>
+
+      <!-- Group 1 -->
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skills-list">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">HTML</span>
+          <span class="skill-pill">CSS</span>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="skill-group">
+        <div class="skill-group-label">Tools &amp; Platforms</div>
+        <div class="skills-list">
+          <span class="skill-pill">GitHub</span>
+          <span class="skill-pill">VS Code</span>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="skill-group">
+        <div class="skill-group-label">AI / ML</div>
+        <div class="skills-list">
+          <span class="skill-pill">LLMs</span>
+          <span class="skill-pill">Prompt Eng.</span>
+          <span class="skill-pill">AI Agents</span>
+          <span class="skill-pill">AI Basics</span>
+        </div>
+      </div>
+
+      <p class="skill-note">
+        Still learning. Getting deeper into Python and agent pipelines every semester.
+      </p>
+    </div>
+
+    <!-- RIGHT: Certifications -->
+    <div class="col-block fade">
+      <div class="col-head">
+        <h2>Certifications</h2>
+        <span>4 completed</span>
+      </div>
+      <div class="cert-list">
+        <div class="cert-row">
+          <span class="cert-name">Python Essentials</span>
+          <div class="cert-meta">
+            <span class="cert-by">Cisco</span>
+            <span class="cert-check">✓</span>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">AI &amp; Emerging Technologies</span>
+          <div class="cert-meta">
+            <span class="cert-by">Nasscom</span>
+            <span class="cert-check">✓</span>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">Claude AI Fluency</span>
+          <div class="cert-meta">
+            <span class="cert-by">Anthropic</span>
+            <span class="cert-check">✓</span>
+          </div>
+        </div>
+        <div class="cert-row">
+          <span class="cert-name">AI 101</span>
+          <div class="cert-meta">
+            <span class="cert-by">101 Courses</span>
+            <span class="cert-check">✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       ABOUT
+       Two columns: narrow left sidebar (label + links) and wider right (text).
+       .learning-bar is a highlighted callout with a left gold border.
+  ════════════════════════════════════════ -->
+  <section id="about">
+
+    <!-- Left sidebar -->
+    <div class="about-left fade">
+      <div class="about-label">
+        <h2>About</h2>
+        <p>A bit more about who I am and how I work.</p>
+      </div>
+      <div class="about-links">
+        <a href="https://github.com" target="_blank" class="about-link">
+          <span class="about-link-icon">↗</span> GitHub
+        </a>
+        <a href="mailto:prem@example.com" class="about-link">
+          <span class="about-link-icon">↗</span> Email me
+        </a>
+      </div>
+    </div>
+
+    <!-- Right content -->
+    <div class="about-right fade">
+      <p>
+        I'm a first-year IT student at <strong>MIT Academy of Engineering, Pune</strong>.
+        I got into tech to build things — not just study them.
+        The projects on this page are real things I made, not assignments.
+      </p>
+      <p>
+        I started exploring <strong>LLMs and AI agents</strong> early because that's where
+        things felt genuinely new. I vibe code a lot — start with an idea, iterate fast,
+        figure it out as I go. Messy, but it ships.
+      </p>
+      <p>
+        I'm competitive — <strong>JEE 80</strong>, <strong>MHT-CET 95.6 percentile</strong>.
+        I like understanding how things work under the hood, and I'm always looking
+        for the next thing to build.
+      </p>
+
+      <!-- Highlighted callout box -->
+      <div class="learning-bar">
+        <div class="learning-label">Currently exploring</div>
+        <div class="learning-items">
+          <span class="learning-item">Python APIs</span>
+          <span class="learning-item">Agent frameworks</span>
+          <span class="learning-item">Prompt engineering</span>
+          <span class="learning-item">LLM integrations</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-l">Prem Kadam &middot; MIT-AOE &middot; 2024&ndash;28</div>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank">GitHub &rarr;</a>
+      <a href="mailto:prem@example.com">Email &rarr;</a>
+    </div>
+    <div class="footer-r">B.Tech IT</div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════
+       JAVASCRIPT
+       Two jobs:
+       1. Scroll-reveal: watches elements with class="fade", adds class="on" when they enter
+          the viewport — CSS then transitions them from invisible/shifted to visible/normal.
+       2. Active nav: watches sections, highlights the matching nav link when that section
+          is scrolled into view.
+  ════════════════════════════════════════ -->
+  <script>
+    // ── SCROLL REVEAL ──────────────────────────────
+    // IntersectionObserver fires a callback when an element enters/exits the screen.
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return; // ignore if scrolling away
+
+        // Find all .fade siblings that haven't animated yet
+        const siblings = entry.target.parentElement.querySelectorAll('.fade:not(.on)');
+        // Stagger them: each one waits 85ms more than the previous
+        siblings.forEach((el, i) => setTimeout(() => el.classList.add('on'), i * 85));
+
+        entry.target.classList.add('on'); // animate this one immediately
+        io.unobserve(entry.target);       // stop watching it (animation only plays once)
+      });
+    }, {
+      threshold: 0.06,              // trigger when 6% of the element is visible
+      rootMargin: '0px 0px -24px 0px' // trigger slightly before it fully enters
+    });
+
+    document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+
+    // ── ACTIVE NAV HIGHLIGHT ────────────────────────
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-center a[href^="#"]');
+
+    const navIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(a => a.classList.remove('active')); // clear all
+          // Find the nav link whose href matches this section's id
+          const a = document.querySelector(`.nav-center a[href="#${e.target.id}"]`);
+          if (a) a.classList.add('active'); // highlight it
+        }
+      });
+    }, { threshold: 0.3 }); // trigger when 30% of section is visible
+
+    sections.forEach(s => navIO.observe(s));
+  </script>
+
+</body>
+</html>
